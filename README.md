@@ -35,3 +35,7 @@
 <a href="https://github.com/AyushB21/AyushB21/issues/new?title=Board%20the%20train&body=Press%20Create%20and%20your%20username%20takes%20a%20seat%20on%20my%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/train-dark.svg"><img src="assets/train-light.svg" width="100%" alt="A metro train whose windows show the usernames of recent visitors. Click to take a seat."></picture></a>
 
 <p align="center"><b><a href="https://github.com/AyushB21/AyushB21/issues/new?title=Board%20the%20train&body=Press%20Create%20and%20your%20username%20takes%20a%20seat%20on%20my%20profile%20in%20about%20a%20minute.">Take a seat</a></b><br>Open the issue, press Create, and your username appears in a window in about a minute.</p>
+
+<a href="https://ayushb21.github.io/AyushB21/"><img src="assets/fight.svg" width="100%" alt="Last Train to Production. An animated stickman fight in a metro carriage. Click to play the game."></a>
+
+<p align="center"><b><a href="https://ayushb21.github.io/AyushB21/">Play Last Train to Production</a></b><br>Five stops, one stickman, and every bug you ever shipped. Works on phones too.</p>
