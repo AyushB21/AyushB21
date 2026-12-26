@@ -1,11 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/map-dark.svg"><img src="assets/map-light.svg" width="100%" alt="Ayush Bhatt, backend developer, drawn as a metro map. Work, study, projects and stack lines meet at Rupeek Fintech."></picture>
 
-<p align="center">
-<a href="https://www.ayushbhatt.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-portfolio-dark.svg"><img src="assets/sign-portfolio-light.svg" alt="Portfolio"></picture></a>
-<a href="https://www.linkedin.com/in/ayushb5/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-linkedin-dark.svg"><img src="assets/sign-linkedin-light.svg" alt="LinkedIn"></picture></a>
-<a href="https://leetcode.com/u/ayushbh0612/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-leetcode-dark.svg"><img src="assets/sign-leetcode-light.svg" alt="LeetCode"></picture></a>
-<a href="mailto:bhattayush15@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-email-dark.svg"><img src="assets/sign-email-light.svg" alt="Email"></picture></a>
-</p>
+<p align="center"><a href="https://www.ayushbhatt.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-portfolio-dark.svg"><img src="assets/sign-portfolio-light.svg" width="25%" alt="Portfolio"></picture></a><a href="https://www.linkedin.com/in/ayushb5/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-linkedin-dark.svg"><img src="assets/sign-linkedin-light.svg" width="25%" alt="LinkedIn"></picture></a><a href="https://leetcode.com/u/ayushbh0612/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-leetcode-dark.svg"><img src="assets/sign-leetcode-light.svg" width="25%" alt="LeetCode"></picture></a><a href="mailto:bhattayush15@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sign-email-dark.svg"><img src="assets/sign-email-light.svg" width="25%" alt="Email"></picture></a></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-work-dark.svg"><img src="assets/line-work-light.svg" width="100%" alt="Work line: Rupeek Fintech, Bangalore"></picture>
 
@@ -15,20 +10,11 @@
 
 <a href="https://www.ayushbhatt.online/#garage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-steagnomask-dark.svg"><img src="assets/ticket-steagnomask-light.svg" width="100%" alt="SteagnoMask makes it harder for AI models to learn from a creator's work without permission. Image classifier accuracy fell from 95% to 40%, text sentiment accuracy from 76% to 50%. Published in IEEE."></picture></a>
 
-<p align="center">
-<a href="https://www.ayushbhatt.online/#garage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-qrbuddy-dark.svg"><img src="assets/ticket-qrbuddy-light.svg" alt="QR Buddy: QR tickets and attendance, 3 events with 500+ people each"></picture></a>
-<a href="https://fridge-detection-app.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-fridge-dark.svg"><img src="assets/ticket-fridge-light.svg" alt="Fridge Chef: photograph your fridge, get a ten minute recipe"></picture></a>
-<a href="https://github.com/AyushB21/Food-Demand-Forecasting-MLOPS-with-Data-Pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-fooddemand-dark.svg"><img src="assets/ticket-fooddemand-light.svg" alt="Food demand: team forecasting pipeline, 100K+ samples"></picture></a>
-<a href="https://github.com/AyushB21/ResQ-Disaster-Management-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-resq-dark.svg"><img src="assets/ticket-resq-light.svg" alt="ResQ: team disaster response app in React Native"></picture></a>
-</p>
+<p align="center"><a href="https://www.ayushbhatt.online/#garage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-qrbuddy-dark.svg"><img src="assets/ticket-qrbuddy-light.svg" width="50%" alt="QR Buddy: QR tickets and attendance, 3 events with 500+ people each"></picture></a><a href="https://fridge-detection-app.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-fridge-dark.svg"><img src="assets/ticket-fridge-light.svg" width="50%" alt="Fridge Chef: photograph your fridge, get a ten minute recipe"></picture></a><a href="https://github.com/AyushB21/Food-Demand-Forecasting-MLOPS-with-Data-Pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-fooddemand-dark.svg"><img src="assets/ticket-fooddemand-light.svg" width="50%" alt="Food demand: team forecasting pipeline, 100K+ samples"></picture></a><a href="https://github.com/AyushB21/ResQ-Disaster-Management-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ticket-resq-dark.svg"><img src="assets/ticket-resq-light.svg" width="50%" alt="ResQ: team disaster response app in React Native"></picture></a></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-study-dark.svg"><img src="assets/line-study-light.svg" width="100%" alt="Study line: B.Tech in Computer Science, VIT Bhopal"></picture>
 
-<p align="center">
-<a href="https://www.credly.com/badges/60e9120f-42d5-4789-9470-0b16991722e4/public_url"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pass-cloud-dark.svg"><img src="assets/pass-cloud-light.svg" alt="Google Cloud Digital Leader"></picture></a>
-<a href="https://www.credly.com/badges/6ee0335e-6323-4d8a-9456-533d1e9d2854/public_url"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pass-pm-dark.svg"><img src="assets/pass-pm-light.svg" alt="Google Project Management Professional Certificate"></picture></a>
-<a href="https://api.badgr.io/public/assertions/JbjZpNIFSUOd18ND5WRnxA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pass-postman-dark.svg"><img src="assets/pass-postman-light.svg" alt="Postman API Fundamentals Student Expert"></picture></a>
-</p>
+<p align="center"><a href="https://www.credly.com/badges/60e9120f-42d5-4789-9470-0b16991722e4/public_url"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pass-cloud-dark.svg"><img src="assets/pass-cloud-light.svg" width="33.3%" alt="Google Cloud Digital Leader"></picture></a><a href="https://www.credly.com/badges/6ee0335e-6323-4d8a-9456-533d1e9d2854/public_url"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pass-pm-dark.svg"><img src="assets/pass-pm-light.svg" width="33.3%" alt="Google Project Management Professional Certificate"></picture></a><a href="https://api.badgr.io/public/assertions/JbjZpNIFSUOd18ND5WRnxA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pass-postman-dark.svg"><img src="assets/pass-postman-light.svg" width="33.3%" alt="Postman API Fundamentals Student Expert"></picture></a></p>
 
 <img src="assets/board.svg" width="100%" alt="Departures board with GitHub contributions, active days, LeetCode problems solved, longest streak and customers served">
 
