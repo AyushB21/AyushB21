@@ -22,22 +22,14 @@ FONTS = json.loads((ROOT / "scripts" / "glyphs.json").read_text(encoding="utf-8"
 STATS, SEATS = ROOT / "data" / "stats.json", ROOT / "data" / "passengers.json"
 USER, LEETCODE, FIRST_YEAR = "AyushB21", "ayushbh0612", 2022
 
-WORK, STUDY, BUILD, STACK = "#5b7291", "#6b8a7c", "#94826a", "#8b929d"
+WORK, STUDY, BUILD, STACK = "#8e3b9e", "#00995d", "#f2a900", "#1479c9"
 THEMES = {
-    "light": dict(bg="#f6f7f9", card="#ffffff", ink="#1f2733", sub="#5c6675", rule="#dde1e6", hub="#f6f7f9", tile="#e9ecf0", glass="#dfe3e8", accent="#8a6420"),
-    "dark": dict(bg="#11161e", card="#171d27", ink="#e6e9ee", sub="#929cab", rule="#262e3a", hub="#11161e", tile="#1a212c", glass="#0c1016", accent="#d8b572"),
+    "light": dict(bg="#f3f5f4", ink="#14213d", sub="#5a6478", rule="#d5dbe0", hub="#ffffff"),
+    "dark": dict(bg="#161c2b", ink="#f3f6fb", sub="#a5b0c6", rule="#323c54", hub="#161c2b"),
 }
-# the same muted line colours, lifted for the dark theme
-NIGHT = {WORK: "#8ba0bd", STUDY: "#86a698", BUILD: "#b3a287", STACK: "#77808e"}
-# the departures board, the passenger train and the game stay bright
-BRIGHT = {
-    "light": {WORK: "#8e3b9e", STUDY: "#00995d", BUILD: "#f2a900", STACK: "#1479c9"},
-    "dark": {WORK: "#c06fd1", STUDY: "#25c285", BUILD: "#ffbe2e", STACK: "#4aa8f0"},
-}
-LIVELY = {
-    "light": dict(bg="#f3f5f4", ink="#14213d", sub="#5a6478"),
-    "dark": dict(bg="#161c2b", ink="#f3f6fb", sub="#a5b0c6"),
-}
+# lighter line colours for the dark theme
+NIGHT = {WORK: "#c06fd1", STUDY: "#25c285", BUILD: "#ffbe2e", STACK: "#4aa8f0"}
+ON_YELLOW = "#14213d"
 
 
 # ---------------------------------------------------------------- drawing kit
@@ -96,13 +88,13 @@ def network(mode, t, line):
     b = panel(846, 560, t["bg"])
     b += text(40, 62, "Ayush Bhatt", 46, ink, "black") + text(41, 92, "Backend developer. I connect systems.", 20, ink) + text(41, 117, "From campus projects to live loan workflows.", 17, sub)
     for c, d in routes.items():
-        b += f'<path d="{d}" fill="none" stroke="{line(c)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-    b += f'<circle class="pulse" cx="606" cy="262" r="18" fill="{t["accent"]}" opacity=".25"/>'
-    b += (f'<g class="t"><rect x="-17" y="-6.5" width="34" height="13" rx="4.5" fill="{t["accent"]}"/>'
+        b += f'<path d="{d}" fill="none" stroke="{line(c)}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
+    b += f'<circle class="pulse" cx="606" cy="262" r="18" fill="{line(WORK)}" opacity=".3"/>'
+    b += (f'<g class="t"><rect x="-17" y="-6.5" width="34" height="13" rx="4.5" fill="{t["ink"]}"/>'
           f'<path d="M-11 0H-5M-1 0H5M9 0H12" stroke="{t["hub"]}" stroke-width="4"/></g>')
 
     def stop(x, y, c):
-        return f'<circle cx="{x}" cy="{y}" r="6.5" fill="{t["hub"]}" stroke="{line(c)}" stroke-width="3"/>'
+        return f'<circle cx="{x}" cy="{y}" r="8" fill="{t["hub"]}" stroke="{line(c)}" stroke-width="4"/>'
 
     def label(x, y, name, note="", anchor="middle"):
         return text(x, y, name, 17, ink, "bold", anchor) + (text(x, y + 18, note, 15, sub, anchor=anchor) if note else "")
@@ -118,14 +110,14 @@ def network(mode, t, line):
     b += stop(440, 98, STACK) + label(440, 80, "Java") + stop(524, 98, STACK) + label(530, 80, "Spring Boot")
     b += stop(606, 196, STACK) + label(624, 196, "Zeebe", "", "start") + stop(660, 316, STACK) + label(678, 318, "Kafka", "", "start")
     b += stop(732, 382, STACK) + label(732, 410, "SQS") + stop(790, 382, STACK) + label(790, 410, "AWS")
-    for x, y, r, c in ((322, 382, 10, ink), (606, 262, 16, t["accent"])):
-        b += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{t["hub"]}" stroke="{c}" stroke-width="3.5"/>'
+    for x, y, r, c in ((322, 382, 13, ink), (606, 262, 18, ink)):
+        b += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{t["hub"]}" stroke="{c}" stroke-width="5"/>'
     b += label(344, 346, "SteagnoMask", "IEEE paper, 2025", "start")
-    b += f'<circle cx="606" cy="262" r="6" fill="{t["accent"]}"/>'
-    b += text(634, 227, "Rupeek Fintech", 21, ink, "black") + text(634, 247, "Software developer, now", 15, t["accent"])
+    b += f'<circle cx="606" cy="262" r="7" fill="{line(WORK)}"/>'
+    b += text(634, 227, "Rupeek Fintech", 21, ink, "black") + text(634, 247, "Software developer, now", 15, sub)
     x = 40
     for c, name in ((WORK, "Work"), (STUDY, "Study"), (BUILD, "Projects"), (STACK, "Stack")):
-        b += f'<rect x="{x}" y="527" width="26" height="5" rx="2.5" fill="{line(c)}"/>' + text(x + 34, 535, name, 16, ink, "bold")
+        b += f'<rect x="{x}" y="525" width="26" height="9" rx="4.5" fill="{line(c)}"/>' + text(x + 34, 535, name, 16, ink, "bold")
         x += 62 + width(name, 16, "bold")
     save(f"map-{mode}", 846, 560, "Career drawn as a metro map", b, css)
 
@@ -142,14 +134,14 @@ ICONS = {
 
 def signs(mode, t, line):
     """Four links that sit edge to edge and read as one tile."""
-    items = (("portfolio", "Portfolio"), ("linkedin", "LinkedIn"), ("leetcode", "LeetCode"), ("email", "Email"))
-    for i, (key, name) in enumerate(items):
+    items = (("portfolio", "Portfolio", WORK), ("linkedin", "LinkedIn", STACK), ("leetcode", "LeetCode", BUILD), ("email", "Email", STUDY))
+    for i, (key, name, c) in enumerate(items):
         # one 848 wide tile, cut into four
-        b = (f'<rect x="{.75 - i * 212}" y=".75" width="846.5" height="46.5" rx="8" fill="{t["bg"]}" stroke="{t["rule"]}" stroke-width="1.5"/>'
-             + (f'<path d="M0 12V36" stroke="{t["rule"]}" stroke-width="2"/>' if i else ""))
+        b = (f'<clipPath id="k"><rect x="{-i * 212}" width="848" height="48" rx="8"/></clipPath><g clip-path="url(#k)"><rect width="212" height="48" fill="{t["bg"]}"/><rect y="43" width="212" height="5" fill="{line(c)}"/></g>'
+             + (f'<path d="M0 11V33" stroke="{t["rule"]}" stroke-width="2"/>' if i else ""))
         x = 106 - (34 + width(name, 20, "bold")) / 2
-        b += f'<g transform="translate({x + 10:.1f} 24)" fill="none" stroke="{t["sub"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[key]}</g>'
-        b += text(x + 34, 31, name, 20, t["ink"], "bold")
+        b += f'<g transform="translate({x + 10:.1f} 22)" fill="none" stroke="{t["ink"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[key]}</g>'
+        b += text(x + 34, 29, name, 20, t["ink"], "bold")
         save(f"sign-{key}-{mode}", 212, 48, name, b)
 
 
@@ -159,11 +151,11 @@ def headings(mode, t, line):
             ("projects", BUILD, "P", "Projects line", "Five builds, tap a ticket to visit"),
             ("study", STUDY, "S", "Study line", "B.Tech in Computer Science, VIT Bhopal")):
         end = 70 + width(title, 28, "black") + 18
-        b = f'<path d="M{end:.0f} 36H846" stroke="{t["rule"]}" stroke-width="2"/>'
+        b = f'<path d="M{end:.0f} 36H846" stroke="{line(c)}" stroke-width="7"/>'
         nw = width(note, 19)
         # the page behind is GitHub's own, so the note gets a plate of its own
-        b += f'<rect x="{846 - nw - 58:.0f}" y="16" width="{nw + 34:.0f}" height="40" rx="8" fill="{t["bg"]}"/>' + text(846 - nw - 41, 43, note, 19, t["sub"])
-        b += f'<circle cx="32" cy="36" r="21" fill="none" stroke="{line(c)}" stroke-width="3.5"/>' + text(32, 44.5, letter, 24, t["ink"], "black", "middle")
+        b += f'<rect x="{846 - nw - 58:.0f}" y="16" width="{nw + 34:.0f}" height="40" rx="8" fill="{t["bg"]}"/>' + text(846 - nw - 41, 43, note, 19, t["ink"])
+        b += f'<circle cx="32" cy="36" r="23" fill="{line(c)}"/>' + text(32, 45.5, letter, 27, "#ffffff" if mode == "light" and c != BUILD else ON_YELLOW, "black", "middle")
         b += text(70, 46, title, 28, t["ink"], "black")
         save(f"line-{key}-{mode}", 846, 72, f"{title}. {note}", b)
 
@@ -180,15 +172,15 @@ def work(mode, t, line):
     c, step = line(WORK), 96
     css = (".train{animation:down 18s cubic-bezier(.5,0,.5,1) infinite}"
            "@keyframes down{0%,8%{transform:none}25%,33%{transform:translateY(96px)}50%,58%{transform:translateY(192px)}75%,92%{transform:translateY(288px)}100%{transform:none}}")
-    b = panel(846, 400, t["bg"]) + f'<path d="M48 0V400" stroke="{c}" stroke-width="5"/>'
+    b = panel(846, 400, t["bg"]) + f'<path d="M48 0V400" stroke="{c}" stroke-width="8"/>'
     for i, (name, big, unit, how) in enumerate(stops):
         y = 56 + i * step
         if i:
             b += f'<path d="M92 {y - 48}H814" stroke="{t["rule"]}" stroke-width="1.5"/>'
-        b += f'<circle cx="48" cy="{y}" r="9" fill="{t["hub"]}" stroke="{c}" stroke-width="3.5"/>'
+        b += f'<circle cx="48" cy="{y}" r="12" fill="{t["hub"]}" stroke="{t["ink"]}" stroke-width="4.5"/>'
         b += text(92, y - 2, name, 27, t["ink"], "black") + text(92, y + 26, how, 19, t["sub"])
-        b += text(814, y + 2, big, 32, t["accent"] if i == 0 else t["ink"], "black", "end") + text(814, y + 26, unit, 17, t["sub"], anchor="end")
-    b += f'<g class="train"><rect x="41.5" y="39" width="13" height="34" rx="4.5" fill="{t["accent"]}"/><path d="M48 45v6M48 54v6M48 63v4" stroke="{t["hub"]}" stroke-width="4"/></g>'
+        b += text(814, y + 2, big, 32, c, "black", "end") + text(814, y + 26, unit, 17, t["ink"], anchor="end")
+    b += f'<g class="train"><rect x="41.5" y="39" width="13" height="34" rx="4.5" fill="{t["ink"]}"/><path d="M48 45v6M48 54v6M48 63v4" stroke="{t["hub"]}" stroke-width="4"/></g>'
     save(f"work-{mode}", 846, 400, "Work at Rupeek", b, css)
 
 
@@ -196,10 +188,10 @@ def work(mode, t, line):
 
 def feature(mode, t, line):
     c = line(BUILD)
-    b = panel(846, 184, t["bg"]) + f'<path d="M10 0H12V184H10Q0 184 0 174V10Q0 0 10 0Z" fill="{t["accent"]}"/>'
+    b = panel(846, 184, t["bg"]) + f'<path d="M10 0H12V184H10Q0 184 0 174V10Q0 0 10 0Z" fill="{c}"/>'
     b += text(36, 46, "SteagnoMask", 29, t["ink"], "black")
     b += text(36, 78, "Makes it harder for AI models to", 19, t["sub"]) + text(36, 103, "learn from a creator's work.", 19, t["sub"])
-    b += f'<rect x="36" y="126" width="164" height="32" rx="16" fill="none" stroke="{t["accent"]}" stroke-width="1.5"/>' + text(118, 148, "Published in IEEE", 16, t["accent"], "bold", "middle")
+    b += f'<rect x="36" y="126" width="164" height="32" rx="16" fill="{c}"/>' + text(118, 148, "Published in IEEE", 16, ON_YELLOW, "bold", "middle")
     css = ".drop{animation:drop 9s cubic-bezier(.6,0,.2,1) infinite;transform-box:fill-box;transform-origin:0 50%}"
     for i, (name, before, after) in enumerate((("Image classifier accuracy", 95, 40), ("Text sentiment accuracy", 76, 50))):
         y, full = 16 + i * 80, 420
@@ -223,10 +215,10 @@ def tickets(mode, t, line):
             ("fooddemand", "Food demand", "Team pipeline that forecasts demand", "100K+ samples, Kafka, Spark", "View code"),
             ("resq", "ResQ", "Team app for disaster response", "React Native, open source", "View code"))):
         b = f'<g transform="translate({i % 2 * 6} 0)">' + panel(417, 116, t["bg"])
-        b += f'<circle cx="28" cy="31" r="6" fill="{t["hub"]}" stroke="{c}" stroke-width="3"/>' + text(46, 40, name, 25, t["ink"], "black")
+        b += f'<circle cx="28" cy="31" r="6.5" fill="{t["hub"]}" stroke="{c}" stroke-width="4"/>' + text(46, 40, name, 25, t["ink"], "black")
         b += text(22, 71, desc, 19, t["sub"]) + text(22, 98, facts, 16, t["ink"], "bold")
         aw = width(action, 16, "bold") + 26
-        b += f'<rect x="{399 - aw:.0f}" y="16" width="{aw:.0f}" height="30" rx="15" fill="none" stroke="{c}" stroke-width="1.5"/>' + text(399 - aw / 2, 36.5, action, 16, t["ink"], "bold", "middle")
+        b += f'<rect x="{399 - aw:.0f}" y="16" width="{aw:.0f}" height="30" rx="15" fill="{c}"/>' + text(399 - aw / 2, 36.5, action, 16, ON_YELLOW, "bold", "middle")
         save(f"ticket-{key}-{mode}", 423, 122, name, b + "</g>")
 
 
@@ -234,8 +226,8 @@ def certificates(mode, t, line):
     """One study line, cut into three linked stops."""
     c = line(STUDY)
     for i, (key, issuer, name) in enumerate((("cloud", "Google Cloud", "Digital Leader"), ("pm", "Google", "Project Management"), ("postman", "Postman", "API Student Expert"))):
-        b = f'<rect x="{-i * 282}" width="846" height="86" rx="10" fill="{t["bg"]}"/><path d="M{28 if i == 0 else 0} 22H{28 if i == 2 else 282}" stroke="{c}" stroke-width="4"/>'
-        b += f'<circle cx="34" cy="22" r="7" fill="{t["hub"]}" stroke="{c}" stroke-width="3"/>'
+        b = f'<rect x="{-i * 282}" width="846" height="86" rx="10" fill="{t["bg"]}"/><path d="M{28 if i == 0 else 0} 22H{28 if i == 2 else 282}" stroke="{c}" stroke-width="6"/>'
+        b += f'<circle cx="34" cy="22" r="8" fill="{t["hub"]}" stroke="{t["ink"]}" stroke-width="4"/>'
         b += text(26, 53, name, 21, t["ink"], "black") + text(26, 74, issuer, 16, t["sub"])
         save(f"pass-{key}-{mode}", 282, 86, f"{issuer} {name}", b)
 
@@ -260,7 +252,7 @@ def board():
             b += (f'<g class="f" style="animation-delay:{.3 + i * .18 + j * .08:.2f}s"><rect x="{x}" y="{y}" width="39" height="50" rx="4" fill="#1d2330"/>'
                   + (text(x + 19.5, y + 38, ch, 38, "#ffc53d", "flap", "middle") if ch != " " else "")
                   + f'<path d="M{x} {y + 25}h39" stroke="#10141d" stroke-width="2"/></g>')
-        b += f'<rect x="{left}" y="{y + 16}" width="26" height="18" rx="4" fill="{BRIGHT["dark"][c]}"/>'
+        b += f'<rect x="{left}" y="{y + 16}" width="26" height="18" rx="4" fill="{NIGHT[c]}"/>'
         b += text(left + 42, y + 33, name, 23, "#fff", "bold") + text(814, y + 33, note, 19, "#b8c1d3", anchor="end")
         if i < 4:
             b += f'<path d="M{left} {y + 56}H814" stroke="#1d2330"/>'
@@ -269,8 +261,7 @@ def board():
 
 # -------------------------------------------------------------- the passengers
 
-def train(mode, _, __):
-    t, line = LIVELY[mode], BRIGHT[mode].get
+def train(mode, t, line):
     names = json.loads(SEATS.read_text(encoding="utf-8"))
     css = ".rail{animation:rail 1.6s linear infinite}@keyframes rail{to{transform:translateX(-36px)}}"
     b = f'<clipPath id="c">{panel(846, 330, "#fff")}</clipPath><g clip-path="url(#c)">{panel(846, 330, t["bg"])}'
