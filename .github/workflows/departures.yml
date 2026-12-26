@@ -1,0 +1,31 @@
+name: Departures
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metro
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Fetch the numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/metro.py refresh
+      - name: Save them if they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data assets
+          git diff --cached --quiet || git commit -m "Update departures board"
+          git push
